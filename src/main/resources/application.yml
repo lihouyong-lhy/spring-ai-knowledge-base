@@ -38,6 +38,9 @@ kb:
     batch-size: 10
     dimension: 1024
     default-access-scope: internal
+  ask:
+    top-k: 5
+    min-score: 0.6
 
 logging:
   level:
