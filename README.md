@@ -1,3 +1,6 @@
+#按日积累的概念与面试题见：[概念与面试题](docs/concepts/)
+#按日积累的遇到的问题和解解决方案：[问题和解解决方案](docs/)
+
 # spring-ai-knowledge-base
 RAG knowledge-base Q&amp;A on Spring AI 2.0 + pgvector｜混合检索 + 重排 + 引用溯源，含评测集
 
