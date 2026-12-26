@@ -4,14 +4,41 @@ server:
 spring:
   application:
     name: spring-ai-knowledge-base
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+    hikari:
+      maximum-pool-size: 10
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: false
+
   ai:
     openai:
       base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
       api-key: ${DASHSCOPE_API_KEY}
       chat:
-        model: qwen-plus
-        temperature: 0.0
+        options:
+          model: qwen-plus
+          temperature: 0.3
+      embedding:
+        options:
+          model: text-embedding-v3
+          dimensions: 1024
+
+kb:
+  ingest:
+    chunk-size: 600
+    overlap: 100
+    batch-size: 10
+    dimension: 1024
+    default-access-scope: internal
 
 logging:
   level:
-    org.springframework.ai: DEBUG
+    com.lihouyong.springaiknowledgebase: INFO
